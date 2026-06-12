@@ -1,0 +1,678 @@
+/* ================================================
+   style.css — Kharcha Tracker ka pura design
+   ================================================ */
+/* Yeh line hatao ya comment karo */
+@import url('https://fonts.googleapis.com/...');
+
+/* ===== 1. CSS VARIABLES ===== */
+:root {
+  --bg-dark:      #0f1117;
+  --bg-card:      #1a1d2e;
+  --bg-form:      #1e2235;
+  --accent-green: #00d68f;
+  --accent-red:   #ff4757;
+  --accent-blue:  #4361ee;
+  --accent-yellow:#ffd166;
+  --text-primary: #e8eaf0;
+  --text-muted:   #7f8698;
+  --border-color: #ecedf1;
+  --radius:       12px;
+  --radius-sm:    8px;
+  --font:         'Poppins', sans-serif;
+}
+
+
+/* ===== 2. RESET ===== */
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  padding-bottom: 80px;
+}
+
+
+/* ===== 3. HEADER ===== */
+.app-header {
+  background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%);
+  padding: 20px 20px 0;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto 16px;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.btn-reset:hover { background: var(--accent-red); color: white; }
+
+
+/* ===== 4. DATE TABS — NAYA ===== */
+/*
+  Tabs: Aaj | Kal | Sab | Koi Din
+  Header ke beech mein hain, sticky rahenge
+*/
+.date-tabs-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.date-tabs {
+  display: flex;
+  gap: 4px;
+  /*
+    Chaar tabs ek row mein, 4px gap
+  */
+}
+
+.tab-btn {
+  flex: 1;
+  /*
+    Chaar tabs barabar width mein
+  */
+  padding: 10px 8px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  /*
+    Default: transparent bottom border
+    Active tab par colored border aayegi
+  */
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+}
+
+/* Active tab — selected wali */
+.tab-btn.active {
+  color: var(--accent-yellow);
+  border-bottom-color: var(--accent-yellow);
+  /*
+    Active tab ke neeche yellow line aayegi
+  */
+}
+
+/* Tab ke andar chhoti date text */
+.tab-date {
+  font-size: 0.62rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* Custom date picker — "Koi Din" tab select karne par dikhe */
+.custom-date-wrap {
+  padding: 10px 0 4px;
+}
+
+.view-date-picker {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  outline: none;
+  color-scheme: dark;
+  width: 100%;
+  max-width: 240px;
+  /*
+    Puri width nahi lega — 240px tak
+  */
+}
+
+
+/* ===== 5. BALANCE CARDS ===== */
+.balance-cards {
+  display: flex;
+  gap: 10px;
+  max-width: 800px;
+  margin: 12px auto 0;
+  padding-bottom: 16px;
+}
+
+.card {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-2px); }
+
+.card-label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 5px;
+}
+
+.card-amount {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-total .card-amount  { color: var(--accent-yellow); }
+.card-income .card-amount { color: var(--accent-green);  }
+.card-expense .card-amount{ color: var(--accent-red);    }
+
+
+/* ===== 6. MAIN LAYOUT ===== */
+.app-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 20px;
+}
+
+
+/* ===== 7. SECTION TITLE ===== */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+
+/* ===== 8. FORM SECTION ===== */
+.form-section {
+  background: var(--bg-form);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group-type { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  width: 100%;
+  transition: border-color 0.2s;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent-blue); }
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237f8698' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px;
+}
+
+input[type="date"] { color-scheme: dark; }
+
+
+/* ===== 9. TYPE TOGGLE ===== */
+.type-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.toggle-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+}
+
+.toggle-option input[type="radio"] { display: none; }
+
+.expense-option:has(input:checked) {
+  border-color: var(--accent-red);
+  background: rgba(255,71,87,0.12);
+  color: var(--accent-red);
+}
+.income-option:has(input:checked) {
+  border-color: var(--accent-green);
+  background: rgba(0,214,143,0.12);
+  color: var(--accent-green);
+}
+
+
+/* ===== 10. ADD BUTTON ===== */
+.btn-add {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-add:hover {
+  background: #3451d1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(67,97,238,0.4);
+}
+.btn-add:active { transform: translateY(0); }
+
+
+/* ===== 11. ERROR MESSAGE ===== */
+.error-msg {
+  color: var(--accent-red);
+  font-size: 0.8rem;
+  margin-top: 8px;
+  min-height: 18px;
+  text-align: center;
+}
+
+
+/* ===== 12. FILTER SECTION ===== */
+.filter-section {
+  background: var(--bg-form);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-input {
+  flex: 1;
+  min-width: 130px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  outline: none;
+}
+.filter-input:focus { border-color: var(--accent-blue); }
+
+
+/* ===== 13. EXPORT SECTION ===== */
+.export-section {
+  background: var(--bg-form);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.export-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-export {
+  flex: 1;
+  min-width: 120px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: white;
+}
+
+.btn-sub {
+  font-size: 0.65rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.btn-export:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(0,0,0,0.3);
+}
+.btn-export:active { transform: translateY(0); }
+
+.btn-csv     { background: linear-gradient(135deg, #217346, #1a5c38); }
+.btn-print   { background: linear-gradient(135deg, #4361ee, #3451d1); }
+.btn-json    { background: linear-gradient(135deg, #e07b39, #c4612a); }
+.btn-restore { background: linear-gradient(135deg, #7b2ff7, #6020d0); }
+
+.btn-csv:hover     { background: linear-gradient(135deg, #2a9158, #217346); }
+.btn-print:hover   { background: linear-gradient(135deg, #5470f5, #4361ee); }
+.btn-json:hover    { background: linear-gradient(135deg, #f08a45, #e07b39); }
+.btn-restore:hover { background: linear-gradient(135deg, #8f45ff, #7b2ff7); }
+
+
+/* ===== 14. TRANSACTION LIST ===== */
+.list-section {
+  background: var(--bg-form);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 1px solid var(--border-color);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.count-badge {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* ===== 15. TRANSACTION ITEM ===== */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+  animation: slideIn 0.3s ease;
+}
+.transaction-item:hover {
+  border-color: rgba(67,97,238,0.35);
+  transform: translateX(2px);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.txn-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.txn-icon.expense { background: rgba(255,71,87,0.18); }
+.txn-icon.income  { background: rgba(0,214,143,0.18); }
+
+.txn-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.txn-description {
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txn-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/*
+  Date badge — har entry ke saath din ki date dikhegi
+  Ye tab par "Sab" select karne par zyada useful hai
+  Aaj/Kal par toh sab ek din ki hain
+*/
+.txn-date-badge {
+  font-size: 0.65rem;
+  background: var(--bg-dark);
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.txn-amount {
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.txn-amount.expense { color: var(--accent-red); }
+.txn-amount.income  { color: var(--accent-green); }
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.btn-delete:hover {
+  background: rgba(255,71,87,0.18);
+  color: var(--accent-red);
+}
+
+
+/* ===== 16. EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 45px 20px;
+  color: var(--text-muted);
+  list-style: none;
+}
+.empty-icon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 10px;
+}
+.empty-sub {
+  font-size: 0.78rem;
+  margin-top: 5px;
+  opacity: 0.65;
+}
+
+
+/* ===== 17. TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #2a2d3e;
+  color: var(--text-primary);
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ===== 18. PRINT CSS ===== */
+@media print {
+  .app-header, .form-section, .filter-section,
+  .export-section, .btn-delete, .toast,
+  .date-tabs-wrap { display: none !important; }
+
+  body { background: white !important; color: black !important; }
+
+  .app-main { padding: 0 !important; max-width: 100% !important; }
+
+  .list-section {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+  }
+
+  .transaction-item {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    color: black !important;
+    break-inside: avoid;
+  }
+
+  .txn-description, .txn-meta { color: #333 !important; }
+  .txn-amount.expense { color: #cc0000 !important; }
+  .txn-amount.income  { color: #007700 !important; }
+  .txn-icon { background: #f0f0f0 !important; }
+  .txn-date-badge { background: #f0f0f0 !important; color: #555 !important; }
+
+  .print-summary {
+    display: block !important;
+    margin-top: 18px;
+    border-top: 2px solid #333;
+    padding-top: 10px;
+  }
+
+  .print-summary table { width: 100%; border-collapse: collapse; }
+  .print-summary td {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    font-size: 0.88rem;
+  }
+  .print-summary td:last-child { text-align: right; font-weight: bold; }
+}
+
+.print-header, .print-summary { display: none; }
+
+
+/* ===== 19. RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .app-title { font-size: 1.2rem; }
+
+  .balance-cards { flex-direction: column; gap: 7px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group-type { grid-column: 1; }
+
+  .filter-row { flex-direction: column; }
+
+  .export-row { gap: 7px; }
+  .btn-export { min-width: 90px; font-size: 0.78rem; padding: 9px 8px; }
+  .btn-sub { display: none; }
+
+  .tab-btn { font-size: 0.75rem; padding: 8px 4px 10px; }
+
+  .app-main { padding: 14px 12px; }
+}

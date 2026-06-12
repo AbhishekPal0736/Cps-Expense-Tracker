@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPS Expense Tracker 💰</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ============================================
+       HEADER — Balance cards + title
+  ============================================ -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1 class="app-title">💰 CPS Expense Tracker</h1>
+      <button class="btn-reset" id="resetBtn">🗑️ Reset</button>
+    </div>
+
+    <!--
+      DATE VIEW TABS — NAYA FEATURE
+      Teen tabs: Aaj | Kal | Sab
+      Aaj click karo → sirf aaj ki entries aur balance dikhe
+      Kal click karo → sirf kal ki entries
+      Sab click karo → poori history
+    -->
+    <div class="date-tabs-wrap">
+      <div class="date-tabs" id="dateTabs">
+
+        <button class="tab-btn active" data-view="today">
+          📅 Today Expense
+          <span class="tab-date" id="todayTabDate"></span>
+          <!--
+            tab-date: Tab ke andar chhoti date dikhegi
+            id="todayTabDate": JS yahan aaj ki date likhega
+          -->
+        </button>
+
+        <button class="tab-btn" data-view="yesterday">
+          📆 Last Expense
+          <span class="tab-date" id="yesterdayTabDate"></span>
+          <!-- id="yesterdayTabDate": JS kal ki date likhega -->
+        </button>
+
+        <button class="tab-btn" data-view="all">
+          📚 All Payment History
+          <span class="tab-date">Puri History</span>
+        </button>
+
+        <button class="tab-btn" data-view="custom">
+          🗓️ All Day
+          <span class="tab-date">Date Chunno</span>
+          <!-- Custom date select karne ka option -->
+        </button>
+
+      </div>
+
+      <!--
+        CUSTOM DATE PICKER — Sirf "Koi Din" tab select karne par dikhe
+        Default mein hidden hai (JS show/hide karega)
+      -->
+      <div class="custom-date-wrap" id="customDateWrap" style="display:none">
+        <input type="date" id="viewDatePicker" class="view-date-picker" />
+        <!--
+          type="date": Calendar se date choose kar sakte hain
+          id="viewDatePicker": JS is value ko padhega filter ke liye
+        -->
+      </div>
+    </div>
+
+    <!--
+      BALANCE CARDS — Selected view ke hisab se update honge
+      Aaj tab → Aaj ka income/expense/balance
+      Kal tab → Kal ka income/expense/balance
+    -->
+    <div class="balance-cards">
+      <div class="card card-total">
+        <span class="card-label" id="balanceLabel">Aaj ka Balance</span>
+        <!--
+          id="balanceLabel": JS tab change hone par label badlega
+          "Aaj ka Balance" / "Kal ka Balance" / "Kul Balance"
+        -->
+        <span class="card-amount" id="totalBalance">₹0</span>
+      </div>
+      <div class="card card-income">
+        <span class="card-label">📈 Aaya</span>
+        <span class="card-amount" id="totalIncome">₹0</span>
+      </div>
+      <div class="card card-expense">
+        <span class="card-label">📉 Gaya</span>
+        <span class="card-amount" id="totalExpense">₹0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+  ============================================ -->
+  <main class="app-main">
+
+    <!-- FORM SECTION — Naya kharcha add karna -->
+    <section class="form-section">
+      <h2 class="section-title">➕ Naya Kharcha Jodo</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="description">Kya tha?</label>
+          <input type="text" id="description"
+            placeholder="Jaise: Sabji, Petrol, Movie..."
+            maxlength="50" />
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Kitna? (₹)</label>
+          <input type="number" id="amount"
+            placeholder="Jaise: 250"
+            min="1" max="999999" />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="khana">🍔 Khana</option>
+            <option value="safar">🚗 Safar</option>
+            <option value="bill">💡 Bill</option>
+            <option value="shopping">🛍️ Shopping</option>
+            <option value="health">🏥 Health</option>
+            <option value="entertainment">🎬 Entertainment</option>
+            <option value="income">💰 Cash Collection For Expense (Income)</option>
+            <option value="other">📦 Aur kuch</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Tarikh</label>
+          <input type="date" id="date" />
+        </div>
+
+        <div class="form-group form-group-type">
+          <label>Kharcha ya Aamdani?</label>
+          <div class="type-toggle">
+            <label class="toggle-option expense-option">
+              <input type="radio" name="type" value="expense" checked />
+              📉 Kharcha
+            </label>
+            <label class="toggle-option income-option">
+              <input type="radio" name="type" value="income" />
+              📈 Aamdani
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-add" id="addBtn">➕ Jodo</button>
+      <p class="error-msg" id="errorMsg"></p>
+    </section>
+
+    <!-- FILTER SECTION -->
+    <section class="filter-section">
+      <h2 class="section-title">🔍 Filter karo</h2>
+      <div class="filter-row">
+        <input type="text" id="searchInput"
+          placeholder="🔍 Dhundho..."
+          class="filter-input" />
+        <select id="filterType" class="filter-input">
+          <option value="all">Sab dikhao</option>
+          <option value="expense">Sirf Kharcha</option>
+          <option value="income">Sirf Aamdani</option>
+        </select>
+        <select id="filterCategory" class="filter-input">
+          <option value="all">Sab Categories</option>
+          <option value="khana">🍔 Khana</option>
+          <option value="safar">🚗 Safar</option>
+          <option value="bill">💡 Bill</option>
+          <option value="shopping">🛍️ Shopping</option>
+          <option value="health">🏥 Health</option>
+          <option value="entertainment">🎬 Entertainment</option>
+          <option value="income">💰 Aamdani</option>
+          <option value="other">📦 Aur kuch</option>
+        </select>
+        <select id="sortOrder" class="filter-input">
+          <option value="newest">Naya Pehle</option>
+          <option value="oldest">Purana Pehle</option>
+          <option value="highest">Sabse Zyada</option>
+          <option value="lowest">Sabse Kam</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- EXPORT SECTION -->
+    <section class="export-section">
+      <h2 class="section-title">📤 Export & Print</h2>
+      <div class="export-row">
+        <button class="btn-export btn-csv" id="exportCsvBtn">
+          📊 CSV Export
+          <span class="btn-sub">Excel mein kholo</span>
+        </button>
+        <button class="btn-export btn-print" id="printBtn">
+          🖨️ Print
+          <span class="btn-sub">PDF ya Printer</span>
+        </button>
+        <button class="btn-export btn-json" id="exportJsonBtn">
+          💾 Backup
+          <span class="btn-sub">JSON save karo</span>
+        </button>
+        <button class="btn-export btn-restore" id="restoreBtn">
+          📂 Restore
+          <span class="btn-sub">Backup load karo</span>
+        </button>
+      </div>
+      <input type="file" id="restoreFileInput" accept=".json" style="display:none" />
+    </section>
+
+    <!-- TRANSACTIONS LIST -->
+    <section class="list-section">
+      <div class="list-header">
+        <h2 class="section-title">📋 Transactions</h2>
+        <span class="count-badge" id="countBadge">0 entries</span>
+      </div>
+
+      <ul class="transaction-list" id="transactionList">
+        <li class="empty-state" id="emptyState">
+          <span class="empty-icon">🪙</span>
+          <p>Is din koi entry nahi!</p>
+          <p class="empty-sub">Upar form se naya kharcha ya aamdani jodo</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Print ke liye hidden elements (print mein dikhenge) -->
+  <div class="print-header" id="printHeader"></div>
+  <div class="print-summary" id="printSummary"></div>
+
+  <div class="toast" id="toast"></div>
+<div style="text-align: center;"><h3><b>Made By Abhishek Pal</b></h3>
+<h5>Contact: <a href="abhishekpal25142@Gmail.com" target="_blank" style="color: gold;">abhishekpal25142@gmail.com</a></h5></div>
+  <script src="app.js"></script>
+  
+</body>
+</html>
